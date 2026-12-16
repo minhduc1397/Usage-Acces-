@@ -45,6 +45,10 @@
             android:taskAffinity="com.minhduc.giochoi.lock"
             android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar.Fullscreen" />
 
+        <activity
+            android:name=".DiagActivity"
+            android:exported="false" />
+
         <service
             android:name=".LimitService"
             android:exported="false"

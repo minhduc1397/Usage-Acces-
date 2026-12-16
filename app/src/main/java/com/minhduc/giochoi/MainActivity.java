@@ -133,6 +133,12 @@ public class MainActivity extends Activity {
             refresh();
         });
         today.addView(reset);
+        Button diag = Ui.button(this, "Chẩn đoán đếm giờ", false);
+        diag.setOnClickListener(v -> {
+            leavingForSettings = true; // không hỏi lại PIN khi quay về
+            startActivity(new Intent(this, DiagActivity.class));
+        });
+        today.addView(diag);
         Button changePin = Ui.button(this, "Đổi mã PIN", false);
         changePin.setOnClickListener(v -> createPin());
         today.addView(changePin);

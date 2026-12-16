@@ -91,6 +91,7 @@ public class LimitService extends Service {
         }
         store.setHeartbeat(now);
 
+        Diag.serviceStartedAt = now;
         day = Store.today();
         usedMs = store.usedMs(day);
         PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
@@ -145,8 +146,14 @@ public class LimitService extends Service {
 
         if (screenOn) {
             readEvents(now);
+            Diag.ticks++;
+            Diag.lastForeground = foreground;
+            long gap = now - lastTick;
+            if (gap > Diag.maxGapMs) Diag.maxGapMs = gap;
             if (target != null && target.equals(foreground)) {
                 long delta = now - lastTick;
+                Diag.targetTicks++;
+                if (delta >= 10_000) { Diag.droppedTicks++; Diag.droppedMs += delta; }
                 if (delta > 0 && delta < 10_000) usedMs += delta; // bỏ qua khoảng ngắt dài
                 if (usedMs >= store.allowedMs(day) && now - lastLockLaunch > 1_500) {
                     lastLockLaunch = now;
@@ -171,6 +178,11 @@ public class LimitService extends Service {
         while (ev.hasNextEvent()) {
             ev.getNextEvent(e);
             int t = e.getEventType();
+            Diag.eventsSeen++;
+            if (e.getPackageName().equals(store.targetPkg())) {
+                Diag.targetEventsSeen++;
+                Diag.lastTargetEventLagMs = now - e.getTimeStamp();
+            }
             if (t == UsageEvents.Event.ACTIVITY_RESUMED) {
                 foreground = e.getPackageName();
             } else if (t == UsageEvents.Event.ACTIVITY_PAUSED
