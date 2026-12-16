@@ -67,11 +67,16 @@ Muốn thử lại từ đầu: mở Giờ Chơi, chọn **Đặt lại giờ h�
 
 ## Bước 7: Thử app ngân hàng và VNeID (việc quan trọng nhất)
 
-Khi Giờ Chơi **đang chạy** (có dòng thông báo), mở lần lượt **từng app ngân hàng** và **VNeID**:
+**Không cần có tài khoản ngân hàng.** App ngân hàng kiểm tra bảo mật ngay lúc mở, trước khi đăng nhập. Vì vậy chỉ cần cài từ **CH Play** và mở tới màn hình đăng nhập là thử được.
 
-- [ ] Mở được, không báo lỗi bảo mật
-- [ ] Đăng nhập được
-- [ ] Thử một thao tác (xem số dư, quét QR…)
+Nên thử: **MB Bank, Techcombank, VPBank, ACB** (có thể thêm BIDV, Vietcombank) và **VNeID**.
+
+Khi Giờ Chơi **đang chạy** (có dòng thông báo), mở lần lượt từng app:
+
+- [ ] Vào được tới màn hình đăng nhập hoặc đăng ký, **không** hiện cảnh báo kiểu "phát hiện ứng dụng nguy hiểm / ứng dụng hiển thị đè / thiết bị không an toàn"
+- [ ] Bấm thử vào ô nhập số điện thoại hoặc mật khẩu: không bị chặn, không có cảnh báo
+- [ ] Đóng app rồi mở lại vài lần, vẫn không có cảnh báo
+- [ ] (Chỉ áp dụng khi có tài khoản) đăng nhập và xem số dư
 
 Ghi lại app nào báo lỗi và **nội dung lỗi** (chụp màn hình nếu được).
 Nếu một app báo lỗi, thử **tắt quyền "Hiển thị trên ứng dụng khác"** của Giờ Chơi rồi mở lại app đó. Cách này giúp biết lỗi có phải do quyền overlay hay không.
