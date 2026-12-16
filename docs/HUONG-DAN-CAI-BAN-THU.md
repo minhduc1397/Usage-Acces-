@@ -93,3 +93,15 @@ Nếu một app báo lỗi, thử **tắt quyền "Hiển thị trên ứng dụ
 
 Vào **Cài đặt**, chọn **Ứng dụng**, chọn **Giờ Chơi**, rồi chọn **Gỡ cài đặt**.
 (Bản thử chưa khóa việc gỡ app bằng PIN; việc này sẽ làm ở bản đầy đủ.)
+
+---
+
+## Bản 0.1.1 (chẩn đoán): khi app theo dõi nhưng không đếm giờ
+
+1. Cài file `GioChoi-ban-thu-0.1.1-chandoan.apk` **đè lên** bản cũ, không cần gỡ. PIN và cài đặt vẫn giữ nguyên.
+2. Mở Giờ Chơi và nhập PIN. Ở mục **3. Hôm nay**, bấm **Đặt lại giờ hôm nay (để thử)** để bắt đầu đếm lại từ 0.
+3. Mở app bị giới hạn (game/TikTok) và dùng **2–3 phút**.
+4. Quay lại Giờ Chơi, bấm **Chẩn đoán đếm giờ**, rồi bấm **Làm mới** và **Sao chép kết quả**.
+5. Dán kết quả gửi cho người làm app (qua Zalo hoặc dán vào đây).
+
+Màn này chỉ hiện số liệu trên máy, không gửi gì ra ngoài.
