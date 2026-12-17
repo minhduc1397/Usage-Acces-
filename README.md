@@ -5,7 +5,7 @@ App không dùng Trợ năng (Accessibility), không dùng Device Owner và khô
 
 - Thiết kế: [docs/superpowers/specs/2026-12-17-usage-limit-design.md](docs/superpowers/specs/2026-12-17-usage-limit-design.md)
 - Hướng dẫn cài bản thử: [docs/HUONG-DAN-CAI-BAN-THU.md](docs/HUONG-DAN-CAI-BAN-THU.md)
-- File APK bản thử: [dist/GioChoi-ban-thu-0.1.1-chandoan.apk](dist/GioChoi-ban-thu-0.1.1-chandoan.apk)
+- File APK bản thử: [dist/GioChoi-ban-thu-0.1.2.apk](dist/GioChoi-ban-thu-0.1.2.apk)
 
 ## Build
 

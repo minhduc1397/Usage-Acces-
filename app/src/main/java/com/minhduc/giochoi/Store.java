@@ -42,6 +42,9 @@ final class Store {
     void addBonusMs(String day, long ms) {
         p.edit().putLong("bonus_" + day, bonusMs(day) + ms).apply();
     }
+    /** Mốc "Đặt lại hôm nay": chỉ tính giờ dùng sau mốc này. */
+    long resetAt(String day) { return p.getLong("reset_" + day, 0); }
+    void setResetAt(String day, long t) { p.edit().putLong("reset_" + day, t).apply(); }
     void resetDay(String day) {
         p.edit().remove("used_" + day).remove("bonus_" + day).apply();
     }

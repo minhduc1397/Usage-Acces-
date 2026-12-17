@@ -139,17 +139,21 @@ public class DiagActivity extends Activity {
             s.append("  chạy từ: ").append(hm.format(new Date(Diag.serviceStartedAt))).append('\n');
             s.append("  số lần kiểm tra: ").append(Diag.ticks).append('\n');
             s.append("  khoảng cách lớn nhất: ").append(Diag.maxGapMs / 1000).append(" giây\n");
-            s.append("  lần thấy app giới hạn: ").append(Diag.targetTicks).append('\n');
-            s.append("  lần bỏ qua (>=10 giây): ").append(Diag.droppedTicks)
-                    .append(" = ").append(Diag.droppedMs / 1000).append(" giây\n");
-            s.append("  sự kiện đọc được: ").append(Diag.eventsSeen)
-                    .append(", của app giới hạn: ").append(Diag.targetEventsSeen).append('\n');
-            s.append("  độ trễ sự kiện gần nhất: ")
-                    .append(Diag.lastTargetEventLagMs < 0 ? "-" : (Diag.lastTargetEventLagMs / 1000) + " giây")
-                    .append('\n');
-            s.append("  app trên cùng (theo dịch vụ): ").append(Diag.lastForeground).append('\n');
+            s.append("  lần báo thức đánh thức: ").append(Diag.alarmWakes);
+            if (Diag.lastAlarmWake > 0) {
+                s.append(" (gần nhất ").append(hm.format(new Date(Diag.lastAlarmWake))).append(')');
+            }
+            s.append('\n');
+            s.append("  báo thức chính xác: ").append(exactAlarmsAllowed()).append('\n');
+            s.append("  lần mở màn khoá: ").append(Diag.lockLaunches).append('\n');
+            s.append("  app giới hạn đang mở (theo dịch vụ): ").append(Diag.lastForeground).append('\n');
         }
         out.setText(s.toString());
+    }
+
+    private boolean exactAlarmsAllowed() {
+        if (Build.VERSION.SDK_INT < 31) return true;
+        return getSystemService(android.app.AlarmManager.class).canScheduleExactAlarms();
     }
 
     private String appVersion() {

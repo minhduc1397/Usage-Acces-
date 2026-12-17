@@ -45,6 +45,10 @@ public class MainActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         leavingForSettings = false;
+        // Nếu OPPO đã tắt dịch vụ (vd. vuốt app khỏi đa nhiệm), mở app là bật lại ngay.
+        if (store.isConfigured() && hasUsageAccess()) {
+            try { LimitService.start(this); } catch (Exception ignored) { }
+        }
         if (!store.hasPin()) {
             createPin();
         } else if (!unlocked) {

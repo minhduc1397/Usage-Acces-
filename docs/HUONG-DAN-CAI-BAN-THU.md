@@ -105,3 +105,21 @@ Vào **Cài đặt**, chọn **Ứng dụng**, chọn **Giờ Chơi**, rồi ch�
 5. Dán kết quả gửi cho người làm app (qua Zalo hoặc dán vào đây).
 
 Màn này chỉ hiện số liệu trên máy, không gửi gì ra ngoài.
+
+---
+
+## Bản 0.1.2: sửa lỗi không đếm giờ khi chơi game
+
+**Nguyên nhân** (từ kết quả Chẩn đoán trên máy OPPO): khi chơi game, ColorOS cho Giờ Chơi "ngủ" tới gần 2 phút, nên app không cộng được giây nào, trong khi hệ thống vẫn ghi nhận đủ.
+
+**Đã sửa:**
+- Giờ chơi được tính thẳng từ số liệu của hệ thống. App bị cho ngủ, hoặc bị tắt một lúc, thì khi chạy lại vẫn tính đủ.
+- Khi màn hình bật, app đặt báo thức hệ thống khoảng 20 giây một lần để tự đánh thức và khóa kịp lúc.
+- Mở Giờ Chơi là dịch vụ theo dõi tự bật lại, nếu trước đó bị OPPO tắt.
+- Vòng kiểm tra giãn ra 5 giây một lần cho nhẹ máy.
+
+**Cách thử:**
+1. Cài `GioChoi-ban-thu-0.1.2.apk` đè lên bản cũ.
+2. Mở Giờ Chơi, chọn **Đặt lại giờ hôm nay**, đặt giới hạn **1 phút**, rồi bấm **Lưu và bắt đầu theo dõi**.
+3. Vào game và chơi tiếp. Khoảng 1 phút sau (chậm nhất thêm vài chục giây) màn khóa phải hiện.
+4. Nếu màn khóa **không** hiện: thoát game, mở Giờ Chơi, chọn **Chẩn đoán**, rồi gửi kết quả. Lưu ý dòng **"lần báo thức đánh thức"**.
