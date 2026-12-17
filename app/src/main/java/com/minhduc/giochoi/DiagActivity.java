@@ -148,6 +148,8 @@ public class DiagActivity extends Activity {
             s.append("  lần mở màn khoá: ").append(Diag.lockLaunches).append('\n');
             s.append("  app giới hạn đang mở (theo dịch vụ): ").append(Diag.lastForeground).append('\n');
         }
+        String tr = store.trace();
+        s.append("\nNhật ký chi tiết (mới nhất ở trên):\n").append(tr.isEmpty() ? "(trống)\n" : tr);
         out.setText(s.toString());
     }
 

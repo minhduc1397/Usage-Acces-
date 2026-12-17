@@ -17,6 +17,7 @@ public class LockActivity extends Activity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         store = new Store(this);
+        store.trace("màn khoá: TẠO");
         getWindow().setStatusBarColor(Color.WHITE);
 
         LinearLayout root = new LinearLayout(this);
@@ -51,6 +52,16 @@ public class LockActivity extends Activity {
         root.addView(parent);
 
         setContentView(root);
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        store.trace("màn khoá: ĐANG HIỆN");
+    }
+
+    @Override protected void onPause() {
+        super.onPause();
+        store.trace("màn khoá: bị che/ẩn");
     }
 
     private void chooseBonus() {

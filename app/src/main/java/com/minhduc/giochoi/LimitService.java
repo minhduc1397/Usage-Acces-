@@ -63,6 +63,7 @@ public class LimitService extends Service {
     private final BroadcastReceiver screenReceiver = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) {
             screenOn = Intent.ACTION_SCREEN_ON.equals(i.getAction());
+            store.trace(screenOn ? "màn hình BẬT" : "màn hình TẮT");
             tick();
             reschedule();
         }
@@ -91,6 +92,7 @@ public class LimitService extends Service {
         }
         store.setHeartbeat(now);
         Diag.serviceStartedAt = now;
+        store.trace("dịch vụ khởi động");
 
         PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
         screenOn = pm.isInteractive();
@@ -108,10 +110,12 @@ public class LimitService extends Service {
         if (ACTION_ALARM.equals(a)) {
             Diag.alarmWakes++;
             Diag.lastAlarmWake = System.currentTimeMillis();
+            store.trace("báo thức đánh thức");
             tick();
             reschedule();
         } else if (ACTION_RESET.equals(a)) {
             // Phụ huynh bấm "Đặt lại hôm nay" (dùng khi thử): tính lại từ bây giờ.
+            store.trace("phụ huynh bấm ĐẶT LẠI");
             store.setResetAt(Store.today(), System.currentTimeMillis());
             store.resetDay(Store.today());
             calc = null;
@@ -142,6 +146,7 @@ public class LimitService extends Service {
         long now = System.currentTimeMillis();
         long gap = now - lastTick;
         if (screenOn && gap > Diag.maxGapMs) Diag.maxGapMs = gap;
+        if (screenOn && gap > 15_000) store.trace("tỉnh lại sau " + gap / 1000 + " giây");
         lastTick = now;
         Diag.ticks++;
         store.setHeartbeat(now);
@@ -165,11 +170,13 @@ public class LimitService extends Service {
                 && now - lastLockLaunch > 1_500) {
             lastLockLaunch = now;
             Diag.lockLaunches++;
+            store.trace("RA LỆNH KHOÁ: đã dùng " + calc.usedMs / 1000 + "s / cho phép "
+                    + store.allowedMs(day) / 1000 + "s");
             Intent i = new Intent(this, LockActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
                             | Intent.FLAG_ACTIVITY_CLEAR_TOP
                             | Intent.FLAG_ACTIVITY_NO_ANIMATION);
-            try { startActivity(i); } catch (Exception ignored) { }
+            try { startActivity(i); } catch (Exception ex) { store.trace("lỗi mở khoá: " + ex); }
         }
         updateNotification(day);
     }

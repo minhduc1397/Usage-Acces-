@@ -85,6 +85,19 @@ final class Store {
         p.edit().putString("log", all).apply();
     }
 
+    // --- Nhật ký chi tiết cho chẩn đoán (80 dòng gần nhất) ---
+    String trace() { return p.getString("trace", ""); }
+    void trace(String line) {
+        String stamp = new SimpleDateFormat("HH:mm:ss", Locale.US).format(new Date());
+        String all = stamp + " " + line + "\n" + trace();
+        int cut = 0, n = 0;
+        for (int i = 0; i < all.length() && n < 80; i++) {
+            if (all.charAt(i) == '\n') { n++; cut = i + 1; }
+        }
+        if (n >= 80) all = all.substring(0, cut);
+        p.edit().putString("trace", all).apply();
+    }
+
     static String fmtTime(long t) {
         return new SimpleDateFormat("dd/MM HH:mm", Locale.US).format(new Date(t));
     }
